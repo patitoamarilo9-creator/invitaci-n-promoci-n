@@ -304,3 +304,7 @@ body.intro .nav{opacity:0;pointer-events:none}
   .rays,.shim,.btn::after,.sw,.swayc,.medal::before{animation:none}
   .page.on [data-r]{animation-duration:.01s;animation-delay:0s}
 }
+/* ---------- foto final ---------- */
+.idphoto{position:relative;width:min(42vw,176px);aspect-ratio:3/4;padding:6px;background:linear-gradient(160deg,#fff0b8,#c8963a 40%,#7a561a 70%,#f0cf78);box-shadow:0 0 50px rgba(255,190,70,.4),0 18px 36px rgba(0,0,0,.6)}
+.idphoto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border:2px solid #1a0409}
+.idphoto::after{content:"";position:absolute;inset:-12px;border:1px solid rgba(216,166,64,.5);pointer-events:none}

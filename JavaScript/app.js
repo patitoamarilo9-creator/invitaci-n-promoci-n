@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const body=document.body, stage=$('#stage'), pages=$$('.page'), N=pages.length;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NAMES=['Portada','Presentación','Familia','Colegio','Recuerdos','Invitación','Cuenta regresiva','Despedida'];
+const NAMES=['Portada','Invitación','Datos','Cuenta regresiva','Presentación','Familia','Colegio','Compañeros','Despedida'];
 
 /* ================= partículas doradas ================= */
 const cv=$('#fx'), cx=cv.getContext('2d'); let W=0,H=0,D=1;
@@ -138,15 +138,15 @@ let wl=0; stage.addEventListener('wheel',e=>{ const pin=pages[cur].querySelector
   wl=Date.now(); e.deltaY>0?next():prev() },{passive:true});
 
 /* ================= invitación: mapa y copiar ================= */
-const ADDR='Calle San Juan, barrio Toro Toro, Plan 3000, Santa Cruz de la Sierra, Bolivia';
-$('#maplink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(ADDR);
+const ADDR='5V98+P4G, Santa Cruz de la Sierra, Bolivia';
+$('#maplink').href='https://maps.app.goo.gl/WNyN73MDM5QvQZC66';
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.id);toast.id=setTimeout(()=>t.classList.remove('show'),2200)}
 $('#copy').addEventListener('click',()=>{
-  const fb=()=>{try{const r=document.createRange();r.selectNodeContents($('#addr'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Selecciona y copia la dirección')}catch(e){}};
-  try{ navigator.clipboard.writeText(ADDR).then(()=>toast('Dirección copiada'),fb) }catch(e){fb()} });
+  const fb=()=>{try{const r=document.createRange();r.selectNodeContents($('#addr'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Selecciona y copia la ubicación')}catch(e){}};
+  try{ navigator.clipboard.writeText(ADDR).then(()=>toast('Ubicación copiada'),fb) }catch(e){fb()} });
 
 /* ================= cuenta regresiva + reloj de arena ================= */
-const TARGET=new Date('2026-12-12T20:00:00-04:00').getTime(), WIN=30*864e5;
+const TARGET=new Date('2026-12-12T19:30:00-04:00').getTime(), WIN=30*864e5;
 const els={d:$('#cd-d'),h:$('#cd-h'),m:$('#cd-m'),s:$('#cd-s')}, prevV={};
 const pad=(n,l=2)=>String(n).padStart(l,'0');
 function setV(k,v){ if(prevV[k]!==v){ els[k].textContent=v; if(prevV[k]!==undefined){els[k].classList.remove('pop');void els[k].offsetWidth;els[k].classList.add('pop')} prevV[k]=v } }
@@ -159,7 +159,7 @@ function tick(){
   $('#sandTop').setAttribute('y',topY); $('#sandTop').setAttribute('height',Math.max(0,170-topY));
   $('#sandBot').setAttribute('points',`40,292 160,292 160,${botY+22} 100,${botY} 40,${botY+22}`);
   const st=$('#stream'); st.setAttribute('y2',Math.max(160,botY)); st.style.display=over?'none':'';
-  $('#when').textContent=over?'La celebración ya comenzó. Gracias por acompañarme.':'Sábado 12 de diciembre · 20:00 · hora de Bolivia';
+  $('#when').textContent=over?'La celebración ya comenzó. Gracias por acompañarme.':'Sábado 12 de diciembre · 19:30 · hora de Bolivia';
 }
 tick(); setInterval(tick,1000);
 
